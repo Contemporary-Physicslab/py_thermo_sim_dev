@@ -221,12 +221,15 @@ Schrijf een functie die de temperatuur van het gas in onze simulatie bepaalt:
 ```
 
 ```python tags=["NB3_tempfun"]
+
 def temperature(particles) -> float:
-    temp = 0.0 
+    k = 1.380649e-23
+    f = 2
+    temp = 0.0
     ###begin-solution
     for p in particles:
         temp += p.kin_energy
-    temp = temp / len(particles)
+    temp = 2 * temp / (len(particles) * f * k)    
     ###end-solution
     return temp
 ```
