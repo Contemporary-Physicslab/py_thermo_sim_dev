@@ -37,6 +37,10 @@ from NB4 import (
     check_excellent,
 )
 
+from NB6 import (
+    check_top_down_collision,
+)
+
 from NB9 import (
     check_E_T,
     check_E_T_2,
@@ -114,6 +118,10 @@ NB4_cell_checks = [
     ("NB4_excellent", check_excellent, []),
 ]
 
+NB6_cell_checks = [
+    ("NB6_5", check_top_down_collision, []),
+]
+
 NB9_cell_checks = [
     ("NB9_E_T", check_E_T, []),
     ("NB9_E_T_2", check_E_T_2, []),
@@ -125,6 +133,7 @@ cell_checks = {
     "NB2": NB2_cell_checks,
     "NB3": NB3_cell_checks,
     "NB4": NB4_cell_checks,
+    "NB6": NB6_cell_checks,
     "NB9": NB9_cell_checks,
 }
 
