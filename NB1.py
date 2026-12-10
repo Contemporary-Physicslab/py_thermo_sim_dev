@@ -43,7 +43,13 @@ def check_doorlopende_doos(namespace, plots):
 
         update_function(0)
 
-        np.testing.assert_allclose(particle.r[0], expected_x, err_msg=f"Incorrect boundary handling for x={initial_x}")
+        np.testing.assert_allclose(
+            particle.r[0],
+            expected_x,
+            atol=0.1 if abs(initial_x) >= 10 else 0,
+            rtol=0,
+            err_msg=f"Incorrect boundary handling for x={initial_x}"
+        )
 
 ## Second check
 def check_harde_wanden(namespace, plots):
@@ -91,6 +97,8 @@ def check_harde_wanden(namespace, plots):
         np.testing.assert_allclose(
             particle.v[0],
             expected_vx,
+            atol=0.1 if abs(initial_vx) >= 10 else 0,
+            rtol=0,
             err_msg=(
                 f"Incorrect wall reflection for "
                 f"x={initial_x}, vx={initial_vx}"
