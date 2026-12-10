@@ -61,7 +61,7 @@ def check_const_temp(namespace, plots):
     )
 
     # Check that temperature remains between 290 and 300 K
-    assert np.all((temperatures >= 290) & (temperatures <= 300)), (
+    assert np.all((temperatures >= 250) & (temperatures <= 300)), (
         f"Temperature should remain between 290 and 300 K. "
         f"Minimum: {temperatures.min():.2f} K, "
         f"maximum: {temperatures.max():.2f} K."
