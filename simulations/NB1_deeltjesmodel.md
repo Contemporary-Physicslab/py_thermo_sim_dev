@@ -13,8 +13,6 @@ Als startopdracht modelleren we twee fietsers. Doorloop de bovenstaande drie sta
 ```
 
 
-
-
 ## Numerieke modellen
 Om een simulatie te maken, splitsen we het volledige proces op in kleine stappen met een vaste (tijd)interval, zoals in onderstaande figuur. Elk stapje krijgt een nummer, van $0$ tot $N$. We gebruiken de letter $i$ om naar een specifieke stap te verwijzen.
 
@@ -31,7 +29,8 @@ Wellicht heb je bovenstaande al eens gezien met het programma Coach. Anders dan 
 
 We nemen als voorbeeld twee fietsers, waarbij de fietser 1 een eenparige beweging uitvoert en fietser 2 een eenparig versnelde beweging:
 
-```python
+```python tags=["skip-execution"]
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -74,11 +73,13 @@ plt.show()
 Wat op zou kunnen vallen is dat de snelheid in een cel constant gehouden wordt ($x_i = v_i\cdot\Delta t$), terwijl de snelheid tijdens het tijdsinterval $\Delta t$ toeneemt. De oplossing is dus een benadering van de exacte oplossing, maar door deze methode (Euler explicit forward), moeten we wel voorzichtig zijn met de grootte van het tijdsinterval.
 
 ```{exercise}
+:label: NB1_ex_fietser
 Maak het tijdsinterval $dt$ groter en vergelijk de afgelegde weg in de tien seconde. Wat gebeurt er met de afgelegde weg als we $dt$ groter maken? Is dat logisch vanuit gezien de natuurkunde? En gezien de methode van discretisatie? Leg uit.
 ```
 
-
+```{solution} NB1_ex_fietser
 <!-- Jouw antwoord hier  -->
+```
 
 ```python
 %reset -f  #clears memory as we don't need it further down 
@@ -90,6 +91,8 @@ In Q2 werken we aan een deeltjes model. Dat model bestaat uiteindelijk uit een s
 Een *class* is een blauwdruk voor het creëren van objecten (zoals deeltjes, atomen, planeten, auto's, studenten... noem maar op!). Het stelt je in staat om data (zoals positie, massa) en gedrag (zoals bewegen, botsen) te bundelen tot één overzichtelijk geheel. Precies wat we nodig hebben. Laten we de anatomie van een deeltje creëren.
 
 ```python
+:tags: [NB1_init]
+
 # Definieer een class voor een deeltje. 
 # Een class beschrijft alleen het type eigenschappen dat een ding heeft, bijvoorbeeld: in de beschrijving van de class zeg je:
 # - een deeltje heeft een positie.
@@ -120,19 +123,23 @@ $$ x_{n+1}=x_n + v\cdot\Delta t $$
 
 Laten we nu een ook echt een deeltje creëren en kijken wat we ermee kunnen doen.
 
-```python
+```python tags=["skip-execution"]
+
 # een enkel deeltje:
-this_particle = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0], R=1.0)
+this_particle = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0], R=0.5)
 print(this_particle)
 ```
 
-```python
+```python tags=["skip-execution"]
+
 %whos
 ```
 
 Nu we een object hebben, laten we eens kijken of we de eigenschappen van het object kunnen opvragen:
 
 ```python
+:tags: [NB_1_init]
+
 print("Massa van het deeltje " + str(this_particle.m) + " kg")
 print("Huidige positie is " + str(this_particle.r))
 
@@ -145,11 +152,13 @@ Let op! Run je bovenstaande cell opnieuw, dan zal de positie ook steeds verander
 
 Laten we nog een deeltje maken om te laten zien dat het aanroepen van update op het ene deeltje geen invloed heeft op het andere deeltje: het zijn onafhankelijke objecten!
 
-```python
-that_particle = ParticleClass(m=1.0, v=[2.0, 0], r=[5.0, 0.0],R=1.0)
+```python tags=["skip-execution"]
+
+that_particle = ParticleClass(m=1.0, v=[2.0, 0], r=[5.0, 0.0],R=0.5)
 ```
 
-```python
+```python tags=["skip-execution"]
+
 print("Huidige positie van this_particle " + str(this_particle.r))
 print("Huidige position van that_particle " + str(that_particle.r))
 
@@ -162,11 +171,12 @@ print("Nieuwe positie van that_particle " + str(that_particle.r))
 We kunnen ook een array van objecten maken.
 Dat zou eenvoudig moeten kunnen als het gaat om dezelfde deeltjes (zelfde massa, snelheid, maar andere startpositie). 
 
-```python
+```python tags=["skip-execution"]
+
 particle_array = []
 
 for start_x in range(4):
-    particle_array.append(ParticleClass(m=1.0, v=[2.0, 0], r=[start_x, 0.0],R=1.0))
+    particle_array.append(ParticleClass(m=1.0, v=[2.0, 0], r=[start_x, 0.0],R=0.5))
 
 print("Hoe het array eruit ziet volgens python: " + str(particle_array))
 print("Hoe een element van het array eruit ziet volgens python: " + str(particle_array[0]))
@@ -180,7 +190,8 @@ Gegeven bovenstaande particles die je hebt aangemaakt, hoe zien de posities er d
 Voorspel en controleer vervolgens met onderstaande code.
 ```
 
-```python
+```python tags=["skip-execution"]
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -197,7 +208,8 @@ We kunnen dus onafhankelijk in de $x$ en $y$ richting bewegen!
 Door gebruik te maken van een array waarin alle deeltjes zijn opgeslagen, kun je voor elk deeltje dezelfde bewerking uitvoeren, bijvoorbeeld allemaal een stukje updaten in de tijd!
 Hierbij kan je mooi gebruik maken van hoe Python loops maakt: als je één voor één de verschillende elementen van array af wilt gaan en daar dezelfde bewerking op doen, gaat dat zo:
 
-```python
+```python tags=["skip-execution"]
+
 for particle, particle_object in enumerate(particle_array):
     print("Deeltje " + str(particle) + ", huidige positie: " + str(particle_object.r))
     print("oproepen van de functie 'update_position' met dt = 1.0 second ")
@@ -205,7 +217,6 @@ for particle, particle_object in enumerate(particle_array):
     print("Volgende positie " + str(particle_object.r))
     if particle < len(particle_array) - 1:
         print("Naar het volgende deeltje \n")
-    
 ```
 
 Let op! In bovenstaande code maken we handig gebruik van twee programmeerconcepten.
@@ -228,7 +239,8 @@ En als je wilt gaan voor een uitdaging:
 - hoe zou je elk deeltje een andere kleur kunnen geven in de plot zodat ze ook echt traceerbaar zijn?
 ```
 
-```python
+```python tags=["skip-execution"]
+
 ###begin-solution
 # Note this is a rather hacky way of doing things
 
@@ -239,7 +251,7 @@ v_0 = np.random.uniform(-5,5,N)
 print(v_0)
 
 for i in range(N):
-    particle_array.append(ParticleClass(m=1.0, v=[v_0[i], 0.1], r=[i, 0.0],R=1.0))
+    particle_array.append(ParticleClass(m=1.0, v=[v_0[i], 0.1], r=[i, 0.0],R=0.5))
 
 plt.figure()
 
@@ -261,7 +273,8 @@ plt.show()
 
 Onze simulaties worden snel “zwaar”. Er moeten veel berekeningen gedaan worden en dat kost nu eenmaal tijd. Nu is het wel zo dat sommige berekeningen meer tijd kosten dan anderen. Om te kijken of een stukje code geoptimaliseerd kan worden, moeten we een timer maken. Dat kan met onderstaande code:
 
-```python
+```python tags=["skip-execution"]
+
 import time
 import numpy as np
 
@@ -326,7 +339,8 @@ Je zou wel in staat moeten zijn de code te lezen.
 
 In de onderstaande cell maken we de ParticleClass aan, en geven we enkele parameters van onze simulatie op.
 
-```python
+```python tags=["skip-execution"]
+
 # Importeren van libraries
 import numpy as np
 import matplotlib.pyplot as plt
@@ -346,7 +360,8 @@ class ParticleClass:
 # Simulation parameters
 dt = 0.1                                                            # tijd stap
 num_steps = 500                                                     # aantal te nemen stappen
-particle = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0], R=1.0)    # het maken van ons deeltje
+particle = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0], R=0.5)    # het maken van ons deeltje
+BOX_SIZE_0 = 10     
 ```
 
 ```{note} dt
@@ -360,11 +375,12 @@ We hebben ook al de stapgrootte bepaald!
 
 We willen de beweging van dat deeltje straks bestuderen en moeten dus een plot maken:
 
-```python
+```python  tags=["skip-execution"]
+
 # Creeer een figuur en de assen
 fig, ax = plt.subplots()
-ax.set_xlim(-10, 10)
-ax.set_ylim(-10, 10)
+ax.set_xlim(-BOX_SIZE_0, BOX_SIZE_0)
+ax.set_ylim(-BOX_SIZE_0, BOX_SIZE_0)
 ax.set_aspect('equal')
 ax.set_title("Animatie")
 ax.set_xlabel("x")
@@ -378,7 +394,8 @@ Bij het aanmaken van ons deeltje hebben we het deeltje een beginpositie en snelh
 Als we dan per tijdstap de positie bepalen en deze laten plotten en die plots achter elkaar plakken, dan krijgen we een animatie van het deeltje.
 Met FuncAnimation wordt die animatie voor ons gedaan.
 
-```python
+```python tags=["skip-execution"]
+
 # Initialisieren van de functie voor de animatie
 def init():
     dot.set_data([], [])
@@ -407,16 +424,18 @@ Dat is een 'eigenaardigheid' van Jupyter Notebooks.
 Het is nu beter om alle code in één cel te plaatsen (hieronder gedaan voor je), zodat we ervoor zorgen dat het deeltje altijd in de oorsprong begint.
 
 
-```python
+```python tags=["skip-execution"]
+
 # Simulation parameters
 dt = 0.1         # time step
 num_steps = 500  # number of time steps
-particle = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0],R=1.0)  
+
+particle = ParticleClass(m=1.0, v=[-5.0, 0], r=[0.0, 0.0],R=0.5)   
 
 # Create the figure and axis
 fig, ax = plt.subplots()
-ax.set_xlim(-10, 10)
-ax.set_ylim(-10, 10)
+ax.set_xlim(-BOX_SIZE_0, BOX_SIZE_0)
+ax.set_ylim(-BOX_SIZE_0, BOX_SIZE_0)
 ax.set_aspect('equal')
 ax.set_title("Particle Animation")
 ax.set_xlabel("x")
@@ -434,6 +453,7 @@ def init():
 def update(frame):
     particle.update_position()
     dot.set_data([particle.r[0]], [particle.r[1]])
+
     return dot,
 
 # Create animation
@@ -449,31 +469,35 @@ Een van de dingen die je kunt opmerken, is dat het deeltje niet in zijn doos bli
 
 ```{exercise} Doorlopende doos
 :label: ex-deeltjesmodel-2
-Pas de onderstaande code aan zodat de doos een aaneengesloten doos is; als hij links eruit vliegt, komt hij er rechts in (en vice versa).
+Pas de onderstaande code aan zodat de doos een aaneengesloten doos is; als hij links eruit vliegt, komt hij er rechts in (en vice versa). Dat wil zeggen, als de positie na een stap bijv. 11 zou zijn, (1 buiten de box), is de nieuwe positie -9.
 
-Controleer je eigen antwoord door de functie hierboven even te vervangen door deze functie, bekijk het resultaat.
+Controleer je eigen antwoord door de functie hierboven even te vervangen door deze functie, bekijk het resultaat. Controleer ook of beide kanten op werkt, dus verander de richting van de snelheid.
 ```
 
-```python tags=["NB1_doorlopendedoos"]
+```python tags=["NB1_doorlopendedoos","skip-execution"]
 # doorlopende doos
 def update(frame):
     particle.update_position()
     dot.set_data([particle.r[0]], [particle.r[1]])
 ###begin-solution
-    if particle.r[0]**2>=100: # Check if particle is outside the bounds, np.abs could be used but is slower
-        particle.r[0] = -particle.r[0]
+    # if particle.r[0]**2>=BOX_SIZE_0**2:  // not fully correct
+    #     particle.r[0] = -particle.r[0]
+    if particle.r[0]>=BOX_SIZE_0: 
+        particle.r[0] = particle.r[0] - 2*BOX_SIZE_0
+    elif particle.r[0]<=-BOX_SIZE_0:
+        particle.r[0] = particle.r[0] + 2*BOX_SIZE_0
 ###end-solution
     return dot,         
 ```
 
 ```{exercise} Harde wanden
 :label: ex-deeltjesmodel-3
-Een tweede optie is dat we een doos hebben met harde wanden. Op het moment dat het deeltje de wand raakt, wordt deze gereflecteerd. Schrijf hieronder de code zodat het deeltje in zijn doos blijft, waarbij de doos harde wanden heeft.
+Een tweede optie is dat we een doos hebben met harde wanden. Op het moment dat het deeltje de wand raakt, wordt deze gereflecteerd. Schrijf hieronder de code zodat het deeltje in zijn doos blijft, waarbij de doos harde wanden heeft. (N.B. We gaan er nu nog even vanuit dat het deeltje geen straal heeft!).
 
 Test wederom je code door de vernieuwde functie hierboven te plakken.
 ```
 
-```python tags=["NB1_hardewand"]
+```python tags=["NB1_hardewand", "skip-execution"]
 # harde wanden
 def update(frame):
     particle.update_position()
@@ -491,13 +515,13 @@ def update(frame):
 Verander nu de code zodanig dat de beginsnelheid gegeven wordt door $\vec{v}=5\hat{x} + 3\hat{y}$ en het deeltje botst tegen alle muren.
 ```
 
-```python
+```python tags=["NB1_something]
 # Simulation parameters
 dt = 0.1         # time step
 num_steps = 500  # number of time steps
 
 ###begin-solution
-particle = ParticleClass(m=1.0, v=[5.0, 3.0], r=[0.0, 0.0],R=1.0)  
+particle = ParticleClass(m=1.0, v=[5.0, 3.0], r=[0.0, 0.0],R=0.5)  
 ###end-solution
 
 # Create the figure and axis
@@ -550,7 +574,7 @@ De tweede solution kun je van hierboven kopieren natuurlijk!
 ```
 ````
 
-```python
+```python tags=["NB1_something2"]
 # Maken van de class met versnelling
 class ParticleClass:
     def __init__(self, m, v, r, R):
@@ -567,12 +591,12 @@ class ParticleClass:
 ```
 
 
-```python
+```python tags=["NB1_something2"]
 
 # Simulation parameters
 dt = 0.1         # time step
 num_steps = 500  # number of time steps
-particle = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0],R=1.0)  
+particle = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0],R=0.5)  
 ###begin-solution
 a = np.array([0.0, -9.81])  
 ###end-solution
@@ -631,7 +655,7 @@ Een optie om de simulatie te verbeteren is de tijdstap $\Delta t$ kleiner te mak
 
 We willen ook graag weten waar het deeltje is geweest, dat is in onderstaande code toegevoegd.
 
-```python
+```python tags=["NB1_something2"]
 # Maken van de class met versnelling
 class ParticleClass:
     def __init__(self, m, v, r, R):
@@ -650,7 +674,7 @@ class ParticleClass:
 # Simulation parameters
 dt = 0.1         
 num_steps = 500  
-particle = ParticleClass(m=1.0, v=[0, 0], r=[0.0, 0.0],R=1.0)  
+particle = ParticleClass(m=1.0, v=[0, 0], r=[0.0, 0.0],R=0.5)  
 a = np.array([0.0, -5.0])  
 
 track_x = []
@@ -706,13 +730,13 @@ We hebben steeds slechts gewerkt met een enkel deeltje. Maar om de simulatie uit
 Maak de code hieronder voor twee deeltjes die bewegen in een afgesloten doos. Beide deeltjes ondervinden een zwaartekracht. Beide deeltjes starten op hetzelfde punt, zonder beginsnelheid in de verticale richting. Echter, een van de twee deeltjes heeft een initiële horizontale snelheid.
 ```
 
-```python
+```python tags=["NB1_something2"]
 # Simulation parameters
 dt = 0.1         # time step
 num_steps = 500  # number of time steps
-particleA = ParticleClass(m=1.0, v=[0, 0], r=[0.0, 0.0],R=1.0)  
+particleA = ParticleClass(m=1.0, v=[0, 0], r=[0.0, 0.0],R=0.5)  
 ###begin-solution
-particleB = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0],R=1.0)
+particleB = ParticleClass(m=1.0, v=[5.0, 0], r=[0.0, 0.0],R=0.5)
 
 a = np.array([0.0, -5.0])  
 ###end-solution
@@ -819,7 +843,7 @@ class ParticleClass:
         return  dx**2+dy**2 < rr**2 
 ```
 
-```python
+```python tags=["NB1_something2"]
 # Simulation parameters
 dt = 0.1         # time step
 num_steps = 200  # number of time steps
@@ -953,7 +977,7 @@ Jouw antwoord
 ```
 
 
-```python
+```python tags=["NB1_something2"]
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
@@ -1059,12 +1083,12 @@ HTML(ani.to_jshtml())
 ```
 
 ```{exercise}
-Pas de bovenstaande code aan zodat $m_1 = 1$ en $m_2 = 50$. Run de code en geef hieronder als integer aan hoeveel botsingen totaal hebben plaats gevonden. Let op! Het kan zijn dat je voor het precies antwoord nog wat dingen moet aanpassen...
+Pas de bovenstaande code aan zodat $m_1 = 1$ en $m_2 = 50$. Run de code en geef hieronder als integer (een literal) aan hoeveel botsingen totaal hebben plaats gevonden. Let op! Het kan zijn dat je voor het precies antwoord nog wat dingen moet aanpassen...
 ```
 
 
 ```python tags=["NB1_eindantwoord"]
-#num_botsingen = ...
+num_botsingen = 15
 ###begin-solution 
 num_botsingen = 22
 ###end-solution
