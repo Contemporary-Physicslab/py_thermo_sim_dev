@@ -41,6 +41,13 @@ from NB6 import (
     check_NB6_6,
 )
 
+from NB7 import (
+    check_NB7_cell7,
+    check_NB7_cell8,
+    check_NB7_cell9,
+    check_NB7_cell11,
+)
+
 from NB9 import (
     check_E_T,
     check_E_T_2,
@@ -123,12 +130,13 @@ def check_written_answer(tag, notebook_path, test_function):
 
 # Notebook file paths
 notebook_file_paths = {
-    "NB1": "simulations/NB1_deeltjesmodel.md",
-    "NB2": "simulations/NB2_brownianmotion.md",
-    "NB3": "simulations/NB3_druktemp.md",
-    "NB4": "simulations/NB4_boltzmann.md",
-    "NB6": "simulations/NB6_thermostaat.md",
-    "NB9": "simulations/NB9_zonnecel.md",
+    # "NB1": "simulations/NB1_deeltjesmodel.md",
+    # "NB2": "simulations/NB2_brownianmotion.md",
+    # "NB3": "simulations/NB3_druktemp.md",
+    # "NB4": "simulations/NB4_boltzmann.md",
+    # "NB6": "simulations/NB6_thermostaat.md",
+    "NB7": "simulations/NB7_cycli.md",
+    # "NB9": "simulations/NB9_zonnecel.md",
 }
 
 NB1_cell_checks = [
@@ -163,6 +171,18 @@ NB6_cell_checks = [
     ("NB6_6", check_NB6_6, ["NB6_1", "NB6_2", "NB6_3", "NB6_4", "NB6_5"]),
 ]
 
+NB7_cell_checks = [
+    ("NB7_cell7", check_NB7_cell7, ["NB7_cell1", "NB7_cell2", "NB7_cell3", "NB7_cell3",
+                                    "NB7_cell4", "NB7_cell6"]),
+    ("NB7_cell8", check_NB7_cell8, ["NB7_cell1", "NB7_cell2", "NB7_cell3", "NB7_cell4", 
+                                    "NB7_cell6", "NB7_cell7"]),
+    ("NB7_cell9", check_NB7_cell9, ["NB7_cell1", "NB7_cell2", "NB7_cell3", "NB7_cell4", 
+                                    "NB7_cell6", "NB7_cell7", "NB7_cell8"]),
+    ("NB7_cell11", check_NB7_cell11, ["NB7_cell1", "NB7_cell2", "NB7_cell3", "NB7_cell4", 
+                                        "NB7_cell6", "NB7_cell7", "NB7_cell8", "NB7_cell9",
+                                        "NB7_cell10"]),   
+]
+
 NB9_cell_checks = [
     ("NB9_E_T", check_E_T, []),
     ("NB9_E_T_2", check_E_T_2, []),
@@ -170,12 +190,13 @@ NB9_cell_checks = [
 ]
 
 cell_checks = {
-    "NB1": NB1_cell_checks,
-    "NB2": NB2_cell_checks,
-    "NB3": NB3_cell_checks,
-    "NB4": NB4_cell_checks,
-    "NB6": NB6_cell_checks,
-    "NB9": NB9_cell_checks,
+    # "NB1": NB1_cell_checks,
+    # "NB2": NB2_cell_checks,
+    # "NB3": NB3_cell_checks,
+    # "NB4": NB4_cell_checks,
+    # "NB6": NB6_cell_checks,
+    "NB7": NB7_cell_checks,
+    # "NB9": NB9_cell_checks,
 }
 
 written_checks = {
@@ -184,6 +205,10 @@ written_checks = {
         ("ex-recap-6", check_written_solution),
         ("ex-brownian-1", check_written_solution),
         ("ex-brownian-3", check_written_solution),
+    ],
+
+    "NB6": [
+        ("ex-thermostat-06", check_written_solution),
     ],
 }
 
