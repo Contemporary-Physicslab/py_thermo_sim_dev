@@ -15,7 +15,6 @@ def check_NB7_cell8(namespace, plots):
     assert len(temperatures) > 0, (f"Array of temperatures is empty.")  
     # check that the temperature is within reasonable limits of the target
     tolerance = 0.02
-    print(temperatures[-1])
     assert 552 * (1-tolerance) < temperatures[-1] < 552 * (1+tolerance), (
         f"The temperature deviates 2% or more from the desired value. You need more steps (or give temperature in K)"
     ) 
@@ -35,7 +34,6 @@ def check_NB7_cell11(namespace,plots):
     assert len(temperatures) > 0, (f"Array of temperatures is empty.")  
     # check that the temperature is within reasonable limits of the target
     tolerance = 0.02
-    print(temperatures[-1])
     assert 276 * (1-tolerance) < temperatures[-1] < 276 * (1+tolerance), (
         f"The temperature deviates 2% or more from the desired value. You need more steps (or give temperature in K)"
     )    

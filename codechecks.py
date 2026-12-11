@@ -130,13 +130,14 @@ def check_written_answer(tag, notebook_path, test_function):
 
 # Notebook file paths
 notebook_file_paths = {
-    # "NB1": "simulations/NB1_deeltjesmodel.md",
-    # "NB2": "simulations/NB2_brownianmotion.md",
-    # "NB3": "simulations/NB3_druktemp.md",
-    # "NB4": "simulations/NB4_boltzmann.md",
-    # "NB6": "simulations/NB6_thermostaat.md",
+    "NB1": "simulations/NB1_deeltjesmodel.md",
+    "NB2": "simulations/NB2_brownianmotion.md",
+    "NB3": "simulations/NB3_druktemp.md",
+    "NB4": "simulations/NB4_boltzmann.md",
+    "NB6": "simulations/NB6_thermostaat.md",
     "NB7": "simulations/NB7_cycli.md",
-    # "NB9": "simulations/NB9_zonnecel.md",
+    "NB8": "simulations/NB8_entropie.md",
+    "NB9": "simulations/NB9_zonnecel.md",
 }
 
 NB1_cell_checks = [
@@ -183,6 +184,8 @@ NB7_cell_checks = [
                                         "NB7_cell10"]),   
 ]
 
+NB8_cell_checks = []
+
 NB9_cell_checks = [
     ("NB9_E_T", check_E_T, []),
     ("NB9_E_T_2", check_E_T_2, []),
@@ -190,13 +193,14 @@ NB9_cell_checks = [
 ]
 
 cell_checks = {
-    # "NB1": NB1_cell_checks,
-    # "NB2": NB2_cell_checks,
-    # "NB3": NB3_cell_checks,
-    # "NB4": NB4_cell_checks,
-    # "NB6": NB6_cell_checks,
+    "NB1": NB1_cell_checks,
+    "NB2": NB2_cell_checks,
+    "NB3": NB3_cell_checks,
+    "NB4": NB4_cell_checks,
+    "NB6": NB6_cell_checks,
     "NB7": NB7_cell_checks,
-    # "NB9": NB9_cell_checks,
+    "NB8": NB8_cell_checks,
+    "NB9": NB9_cell_checks,
 }
 
 written_checks = {
@@ -209,6 +213,18 @@ written_checks = {
 
     "NB6": [
         ("ex-thermostat-06", check_written_solution),
+    ],
+
+    "NB8": [
+        ("ex-entropy-03", check_written_solution),
+        ("ex-entropy-04", check_written_solution),
+        ("ex-entropy-10", check_written_solution),
+        ("ex-entropy-11", check_written_solution), 
+        ("ex-entropy-13", check_written_solution),  
+        ("ex-entropy-14", check_written_solution),
+        ("ex-entropy-15", check_written_solution),
+        ("ex-entropy-16", check_written_solution),
+        ("ex-entropy-17", check_written_solution),     
     ],
 }
 
