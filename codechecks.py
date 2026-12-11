@@ -38,7 +38,7 @@ from NB4 import (
 )
 
 from NB6 import (
-    check_top_down_collision,
+    check_NB6_6,
 )
 
 from NB9 import (
@@ -119,7 +119,7 @@ def check_written_answer(tag, notebook_path, test_function):
     except Exception as exc:
         results.append((tag, False, str(exc)))
         print(f"FAIL: {tag}: {exc}")
-        
+
 
 # Notebook file paths
 notebook_file_paths = {
@@ -127,6 +127,7 @@ notebook_file_paths = {
     "NB2": "simulations/NB2_brownianmotion.md",
     "NB3": "simulations/NB3_druktemp.md",
     "NB4": "simulations/NB4_boltzmann.md",
+    "NB6": "simulations/NB6_thermostaat.md",
     "NB9": "simulations/NB9_zonnecel.md",
 }
 
@@ -159,7 +160,7 @@ NB4_cell_checks = [
 ]
 
 NB6_cell_checks = [
-    ("NB6_5", check_top_down_collision, []),
+    ("NB6_6", check_NB6_6, ["NB6_1", "NB6_2", "NB6_3", "NB6_4", "NB6_5"]),
 ]
 
 NB9_cell_checks = [
@@ -244,4 +245,4 @@ with output.open("w", encoding="utf-8") as f:
             status = "❌ FAIL"
         details = str(message).replace("|", r"\|").replace("\n", "<br>")
         f.write(f"| {name} | {status} | {details} |\n")
-        
+
