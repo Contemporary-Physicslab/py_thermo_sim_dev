@@ -134,6 +134,7 @@ notebook_file_paths = {
     "NB2": "simulations/NB2_brownianmotion.md",
     "NB3": "simulations/NB3_druktemp.md",
     "NB4": "simulations/NB4_boltzmann.md",
+    "NB5": "simulations/NB5_arbeid.md",
     "NB6": "simulations/NB6_thermostaat.md",
     "NB7": "simulations/NB7_cycli.md",
     "NB8": "simulations/NB8_entropie.md",
@@ -209,6 +210,11 @@ written_checks = {
         ("ex-recap-6", check_written_solution),
         ("ex-brownian-1", check_written_solution),
         ("ex-brownian-3", check_written_solution),
+    ],
+
+    "NB5": [
+        ("ex-arbeid-05", check_written_solution),
+        ("ex-arbeid-07", check_written_solution),
     ],
 
     "NB6": [
